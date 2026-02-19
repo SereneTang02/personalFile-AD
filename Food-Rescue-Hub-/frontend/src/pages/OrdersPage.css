@@ -1,0 +1,465 @@
+/* Orders Page */
+.orders-page {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding-bottom: 40px;
+}
+
+/* Header Banner */
+.orders-header-banner {
+  background: linear-gradient(135deg, #2d6a5a 0%, #5a9e8a 100%);
+  padding: 32px 48px;
+  box-shadow: 0 4px 12px rgba(45, 106, 90, 0.3);
+  animation: fadeInDown 0.6s ease-out;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.banner-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.banner-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.banner-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.banner-title {
+  font-size: 32px;
+  font-weight: 600;
+  color: white;
+  margin: 0;
+}
+
+.banner-right {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-back-dashboard {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.btn-back-dashboard:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn-refresh {
+  background: white;
+  color: #2d6a5a;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-refresh:hover:not(:disabled) {
+  background: #f8f8f8;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-refresh:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Main Content */
+.orders-content {
+  max-width: 1400px;
+  margin: 32px auto;
+  padding: 0 24px;
+}
+
+/* Store Selector */
+.store-selector {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.store-chip {
+  padding: 10px 20px;
+  background: white;
+  color: #666;
+  border: 2px solid #e0e0e0;
+  border-radius: 24px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.store-chip:hover {
+  border-color: #2d6a5a;
+  color: #2d6a5a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(45, 106, 90, 0.2);
+}
+
+.store-chip.active {
+  background: linear-gradient(135deg, #2d6a5a 0%, #5a9e8a 100%);
+  color: white;
+  border-color: #2d6a5a;
+  box-shadow: 0 4px 12px rgba(45, 106, 90, 0.3);
+}
+
+.single-store-info {
+  background: white;
+  padding: 16px 24px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  font-size: 14px;
+  color: #333;
+}
+
+.store-label {
+  font-weight: 600;
+  color: #2d6a5a;
+}
+
+/* Messages */
+.empty-state,
+.error-message {
+  background: white;
+  padding: 40px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  margin-bottom: 24px;
+}
+
+.error-message {
+  background: #fee;
+  color: #c00;
+  border: 1px solid #fcc;
+}
+
+/* Orders Table */
+.orders-table-wrapper {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.orders-table thead {
+  background-color: #f8f9fa;
+  border-bottom: 2px solid #e9ecef;
+}
+
+.orders-table th {
+  padding: 16px 20px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.orders-table tbody tr {
+  border-bottom: 1px solid #f0f0f0;
+  transition: background-color 0.2s ease;
+}
+
+.orders-table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.orders-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.orders-table td {
+  padding: 18px 20px;
+  font-size: 14px;
+  color: #333;
+}
+
+.empty-cell {
+  text-align: center;
+  color: #999;
+  padding: 40px !important;
+}
+
+/* Order ID */
+.order-id {
+  font-weight: 600;
+  color: #2d6a5a;
+}
+
+/* Status Badge */
+.status-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 14px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Pending/Created - Yellow/Orange */
+.status-pending,
+.status-created,
+.status-pending_payment {
+  background: linear-gradient(135deg, #ffc107 0%, #ffb300 100%);
+  color: #fff;
+}
+
+/* Paid - Green */
+.status-paid {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  color: #fff;
+}
+
+/* Accepted - Green */
+.status-accepted {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  color: #fff;
+}
+
+/* Processing/Preparing - Purple */
+.status-processing,
+.status-preparing {
+  background: linear-gradient(135deg, #6f42c1 0%, #5a32a3 100%);
+  color: #fff;
+}
+
+/* Ready for Pickup - Green */
+.status-ready,
+.status-ready_for_pickup {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  color: #fff;
+}
+
+/* Completed/Picked Up - Gray */
+.status-completed,
+.status-picked_up {
+  background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+  color: #fff;
+}
+
+/* Cancelled/Refunded - Red */
+.status-cancelled,
+.status-refunded {
+  background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+  color: #fff;
+}
+
+/* Expired - Gray */
+.status-expired {
+  background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+  color: #fff;
+}
+
+/* Pickup Token */
+.pickup-token-cell {
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.token-hash {
+  color: #2d6a5a;
+  cursor: help;
+}
+
+.token-none {
+  color: #999;
+  font-style: italic;
+}
+
+/* Pickup Slot */
+.pickup-slot-cell {
+  font-size: 13px;
+  color: #666;
+  white-space: nowrap;
+}
+
+/* Actions Cell */
+.actions-cell {
+  white-space: nowrap;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.action-buttons button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.status-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+  color: #2e7d32;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.btn-accept {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  color: white;
+}
+
+.btn-accept:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+}
+
+.btn-cancel {
+  background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+  color: white;
+}
+
+.btn-cancel:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+}
+
+.btn-ready {
+  background: linear-gradient(135deg, #2d6a5a 0%, #5a9e8a 100%);
+  color: white;
+}
+
+.btn-ready:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(45, 106, 90, 0.3);
+}
+
+.btn-complete {
+  background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+  color: white;
+}
+
+.btn-complete:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(23, 162, 184, 0.3);
+}
+
+.no-actions {
+  color: #999;
+  font-size: 13px;
+}
+
+/* Responsive Design */
+@media (max-width: 1400px) {
+  .orders-table-wrapper {
+    overflow-x: auto;
+  }
+
+  .orders-table {
+    min-width: 1200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .orders-header-banner {
+    padding: 24px 20px;
+  }
+
+  .banner-content {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .banner-title {
+    font-size: 24px;
+  }
+
+  .banner-right {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .btn-back-dashboard,
+  .btn-refresh {
+    width: 100%;
+  }
+
+  .orders-content {
+    padding: 0 16px;
+  }
+
+  .store-selector {
+    flex-direction: column;
+  }
+
+  .store-chip {
+    width: 100%;
+  }
+}

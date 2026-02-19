@@ -1,0 +1,58 @@
+package com.frh.backend.util;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.google.zxing.WriterException;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+
+class QRCodeGeneratorTest {
+
+  private final List<Path> createdFiles = new ArrayList<>();
+
+  @AfterEach
+  void tearDown() throws IOException {
+    for (Path file : createdFiles) {
+      Files.deleteIfExists(file);
+    }
+  }
+
+  @Test
+  void generateQrCode_createsPngAndReturnsAbsolutePath() throws WriterException, IOException {
+    String fileName = "qr-test-" + UUID.randomUUID();
+
+    String outputPath = QrCodeGenerator.generateQrCode("hello-world", fileName);
+    Path path = Path.of(outputPath);
+    createdFiles.add(path);
+
+    assertTrue(path.isAbsolute());
+    assertTrue(Files.exists(path));
+    assertEquals(".png", extension(path));
+  }
+
+  @Test
+  void generateQrCode_worksWhenDirectoryAlreadyExists() throws WriterException, IOException {
+    String fileName1 = "qr-test-" + UUID.randomUUID();
+    String fileName2 = "qr-test-" + UUID.randomUUID();
+
+    Path first = Path.of(QrCodeGenerator.generateQrCode("first", fileName1));
+    Path second = Path.of(QrCodeGenerator.generateQrCode("second", fileName2));
+    createdFiles.add(first);
+    createdFiles.add(second);
+
+    assertTrue(Files.exists(first));
+    assertTrue(Files.exists(second));
+  }
+
+  private static String extension(Path path) {
+    String fileName = path.getFileName().toString();
+    return fileName.substring(fileName.lastIndexOf('.'));
+  }
+}

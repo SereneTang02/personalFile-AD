@@ -1,0 +1,9 @@
+node_modules/
+*.class
+target/
+*.jar
+*.war
+*.log
+.DS_Store
+Thumbs.db
+nul

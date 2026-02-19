@@ -1,0 +1,619 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="consumer-cancel-order" name="Page-1: Consumer Cancel Pending Order">
+    <mxGraphModel dx="1434" dy="844" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title-1" value="User Story 41 - Consumer Cancel Pending Order" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="400" y="20" width="400" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Actors/Lifelines -->
+        <mxCell id="consumer" value="Consumer&#xa;(Order Detail)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="80" y="80" width="120" height="700" as="geometry" />
+        </mxCell>
+        <mxCell id="consumer-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="consumer">
+          <mxGeometry x="55" y="80" width="10" height="380" as="geometry" />
+        </mxCell>
+
+        <mxCell id="viewmodel" value="OrderDetailViewModel" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="250" y="80" width="120" height="700" as="geometry" />
+        </mxCell>
+        <mxCell id="vm-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="viewmodel">
+          <mxGeometry x="55" y="100" width="10" height="340" as="geometry" />
+        </mxCell>
+
+        <mxCell id="repository" value="OrderRepository" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="420" y="80" width="120" height="700" as="geometry" />
+        </mxCell>
+        <mxCell id="repo-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="repository">
+          <mxGeometry x="55" y="140" width="10" height="280" as="geometry" />
+        </mxCell>
+
+        <mxCell id="api" value="OrderController&#xa;PATCH /api/orders/{orderId}/cancel" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="590" y="80" width="180" height="700" as="geometry" />
+        </mxCell>
+        <mxCell id="api-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="api">
+          <mxGeometry x="85" y="160" width="10" height="240" as="geometry" />
+        </mxCell>
+
+        <mxCell id="service" value="OrderService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="820" y="80" width="120" height="700" as="geometry" />
+        </mxCell>
+        <mxCell id="service-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="service">
+          <mxGeometry x="55" y="180" width="10" height="200" as="geometry" />
+        </mxCell>
+
+        <mxCell id="db" value="Database&#xa;(orders table)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="990" y="80" width="120" height="700" as="geometry" />
+        </mxCell>
+        <mxCell id="db-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="db">
+          <mxGeometry x="55" y="220" width="10" height="140" as="geometry" />
+        </mxCell>
+
+        <!-- Messages -->
+        <!-- Step 1 -->
+        <mxCell id="msg1" value="1: Click Cancel Button" style="html=1;verticalAlign=bottom;endArrow=block;entryX=0;entryY=0;" edge="1" parent="1" source="consumer-exec" target="vm-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="145" y="170" as="sourcePoint" />
+            <mxPoint x="225" y="170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 2 -->
+        <mxCell id="msg2" value="2: Show Confirmation Dialog" style="html=1;verticalAlign=bottom;endArrow=block;dashed=1;entryX=1;entryY=0.05;" edge="1" parent="1" source="vm-exec" target="consumer-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="305" y="195" as="sourcePoint" />
+            <mxPoint x="145" y="195" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 3 -->
+        <mxCell id="msg3" value="3: User Confirms&#xa;   + Optional Cancel Reason" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="consumer-exec" target="vm-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="145" y="220" as="sourcePoint" />
+            <mxPoint x="305" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 4 -->
+        <mxCell id="msg4" value="4: cancelOrder(orderId, reason)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="vm-exec" target="repo-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="315" y="240" as="sourcePoint" />
+            <mxPoint x="475" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 5 -->
+        <mxCell id="msg5" value="5: PATCH /api/orders/{orderId}/cancel?cancelReason={reason}" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="repo-exec" target="api-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="485" y="260" as="sourcePoint" />
+            <mxPoint x="675" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 6 -->
+        <mxCell id="msg6" value="6: cancelOrder(orderId, cancelReason)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="api-exec" target="service-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="685" y="280" as="sourcePoint" />
+            <mxPoint x="875" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 7 -->
+        <mxCell id="msg7" value="7: findById(orderId)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="service-exec" target="db-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="885" y="310" as="sourcePoint" />
+            <mxPoint x="1045" y="310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 8 -->
+        <mxCell id="msg8" value="8: Order Entity" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="db-exec" target="service-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="1045" y="335" as="sourcePoint" />
+            <mxPoint x="885" y="335" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 9 - Self call -->
+        <mxCell id="service-self" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="885" y="350" width="10" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="msg9" value="9: order.setStatus(&quot;CANCELLED&quot;)&#xa;   order.setCancelReason(reason)" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;" edge="1" parent="1" source="service-exec" target="service-self">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint x="885" y="360" as="sourcePoint" />
+            <mxPoint x="905" y="360" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="920" y="360" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 10 -->
+        <mxCell id="msg10" value="10: save(order)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="service-exec" target="db-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="885" y="420" as="sourcePoint" />
+            <mxPoint x="1045" y="420" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 11 -->
+        <mxCell id="msg11" value="11: Cancelled Order" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="db-exec" target="service-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="1045" y="445" as="sourcePoint" />
+            <mxPoint x="885" y="445" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Return chain -->
+        <mxCell id="msg12" value="12: Order (status=CANCELLED)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="service-exec" target="api-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="875" y="470" as="sourcePoint" />
+            <mxPoint x="685" y="470" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="msg13" value="13: Response&lt;Order&gt;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="api-exec" target="repo-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="675" y="495" as="sourcePoint" />
+            <mxPoint x="485" y="495" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="msg14" value="14: Cancelled Order" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="repo-exec" target="vm-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="475" y="520" as="sourcePoint" />
+            <mxPoint x="315" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="msg15" value="15: Update UI&#xa;   - Display Cancelled Status&#xa;   - Show Cancel Reason&#xa;   - Disable QR Code Button" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="vm-exec" target="consumer-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="305" y="550" as="sourcePoint" />
+            <mxPoint x="145" y="550" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Notes Section -->
+        <mxCell id="notes-title" value="Notes:" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="80" y="590" width="100" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="note1-box" value="Business Rules:&#xa;• Only PENDING orders can be cancelled by consumers&#xa;• Cancel reason is optional (max 300 characters if provided)&#xa;• No time restrictions enforced (can cancel anytime)&#xa;• No inventory restoration needed (inventory never decremented for PENDING orders)&#xa;&#xa;UI Behavior:&#xa;• Shows confirmation dialog before cancelling&#xa;• Displays ✕ icon with cancelled styling&#xa;• Disables QR code button after cancellation&#xa;• Shows cancel reason if provided&#xa;&#xa;State Transition:&#xa;• PENDING → CANCELLED" style="text;html=1;strokeColor=#666666;fillColor=#f5f5f5;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="80" y="620" width="1030" height="140" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="supplier-cancel-accepted" name="Page-2: Supplier Cancel Accepted Order">
+    <mxGraphModel dx="1434" dy="844" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title-2" value="User Story 41 - Supplier Cancel Accepted Order (with Inventory Restoration)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="600" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Actors/Lifelines -->
+        <mxCell id="supplier" value="Supplier&#xa;(Order Queue)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="60" y="80" width="100" height="700" as="geometry" />
+        </mxCell>
+        <mxCell id="supplier-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="supplier">
+          <mxGeometry x="45" y="80" width="10" height="460" as="geometry" />
+        </mxCell>
+
+        <mxCell id="api2" value="SupplierOrderController&#xa;PUT /api/supplier/orders/{orderId}/cancel" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="210" y="80" width="200" height="700" as="geometry" />
+        </mxCell>
+        <mxCell id="api2-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="api2">
+          <mxGeometry x="95" y="120" width="10" height="400" as="geometry" />
+        </mxCell>
+
+        <mxCell id="service2" value="OrderService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="460" y="80" width="120" height="700" as="geometry" />
+        </mxCell>
+        <mxCell id="service2-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="service2">
+          <mxGeometry x="55" y="140" width="10" height="360" as="geometry" />
+        </mxCell>
+
+        <mxCell id="db2" value="Database&#xa;(orders table)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="630" y="80" width="120" height="700" as="geometry" />
+        </mxCell>
+        <mxCell id="db2-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="db2">
+          <mxGeometry x="55" y="180" width="10" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="db2-exec2" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="db2">
+          <mxGeometry x="55" y="370" width="10" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="inventory-service" value="InventoryService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="800" y="80" width="120" height="700" as="geometry" />
+        </mxCell>
+        <mxCell id="inv-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="inventory-service">
+          <mxGeometry x="55" y="280" width="10" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="listing-repo" value="ListingRepository" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="970" y="80" width="120" height="700" as="geometry" />
+        </mxCell>
+        <mxCell id="listing-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="listing-repo">
+          <mxGeometry x="55" y="310" width="10" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Messages -->
+        <!-- Step 1 -->
+        <mxCell id="msg2-1" value="1: Submit Cancel Form&#xa;   (orderId, reason)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="supplier-exec" target="api2-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="115" y="210" as="sourcePoint" />
+            <mxPoint x="305" y="210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 2 -->
+        <mxCell id="msg2-2" value="2: cancelAcceptedOrder(orderId, reason)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="api2-exec" target="service2-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="315" y="230" as="sourcePoint" />
+            <mxPoint x="515" y="230" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 3 -->
+        <mxCell id="msg2-3" value="3: findById(orderId)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="service2-exec" target="db2-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="525" y="270" as="sourcePoint" />
+            <mxPoint x="685" y="270" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 4 -->
+        <mxCell id="msg2-4" value="4: Order Entity" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="db2-exec" target="service2-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="685" y="295" as="sourcePoint" />
+            <mxPoint x="525" y="295" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Alt frame for state validation -->
+        <mxCell id="alt-frame" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;width=60;height=30;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="450" y="310" width="650" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="alt-condition1" value="[order.status != &quot;ACCEPTED&quot;]" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=2" vertex="1" parent="1">
+          <mxGeometry x="520" y="315" width="200" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Step 5a - Error path -->
+        <mxCell id="msg2-5a" value="5a: throw OrderStateException(&quot;Order must be ACCEPTED&quot;)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;strokeColor=#cc0000;" edge="1" parent="1" source="service2-exec" target="api2-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="515" y="350" as="sourcePoint" />
+            <mxPoint x="315" y="350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="msg2-5a2" value="5a2: 400 Bad Request" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;strokeColor=#cc0000;" edge="1" parent="1" source="api2-exec" target="supplier-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="305" y="375" as="sourcePoint" />
+            <mxPoint x="115" y="375" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Divider line -->
+        <mxCell id="divider" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;dashed=1;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="450" y="395" width="650" height="8" as="geometry" />
+        </mxCell>
+
+        <mxCell id="alt-condition2" value="[order.status == &quot;ACCEPTED&quot;]" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=2" vertex="1" parent="1">
+          <mxGeometry x="520" y="405" width="200" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Step 5b - Success path: Restore inventory -->
+        <mxCell id="msg2-5b" value="5b: For each order item:" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="service2-exec" target="inv-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="525" y="430" as="sourcePoint" />
+            <mxPoint x="855" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 6 -->
+        <mxCell id="msg2-6" value="6: restoreStock(listingId, quantity)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="inv-exec" target="listing-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="865" y="460" as="sourcePoint" />
+            <mxPoint x="1025" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 7 - Self call on listing -->
+        <mxCell id="listing-self" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="1035" y="415" width="10" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="msg2-7" value="7: listing.stock += quantity" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;" edge="1" parent="1" source="listing-exec" target="listing-self">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint x="1035" y="420" as="sourcePoint" />
+            <mxPoint x="1055" y="420" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1070" y="420" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 8 - Update order -->
+        <mxCell id="msg2-8" value="8: order.setStatus(&quot;CANCELLED&quot;)&#xa;   order.setCancelReason(reason)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="service2-exec" target="db2-exec2">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="525" y="540" as="sourcePoint" />
+            <mxPoint x="685" y="540" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 9 -->
+        <mxCell id="msg2-9" value="9: save(order)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="db2-exec2" target="db2-exec2">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="695" y="570" as="sourcePoint" />
+            <mxPoint x="695" y="570" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="730" y="570" />
+              <mxPoint x="730" y="590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 10 -->
+        <mxCell id="msg2-10" value="10: Cancelled Order" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="db2-exec2" target="service2-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="685" y="610" as="sourcePoint" />
+            <mxPoint x="525" y="610" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Return chain -->
+        <mxCell id="msg2-11" value="11: Cancelled Order" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="service2-exec" target="api2-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="515" y="635" as="sourcePoint" />
+            <mxPoint x="315" y="635" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="msg2-12" value="12: Redirect to Order Queue Page&#xa;    (success message)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="api2-exec" target="supplier-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="305" y="660" as="sourcePoint" />
+            <mxPoint x="115" y="660" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Notes Section -->
+        <mxCell id="notes2-title" value="Notes:" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="60" y="590" width="100" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="note2-box" value="Business Rules:&#xa;• ONLY suppliers can cancel ACCEPTED orders&#xa;• Cancel reason is REQUIRED (NotBlank validation, max 300 characters)&#xa;• State validation: throws OrderStateException if order.status != &quot;ACCEPTED&quot;&#xa;• Inventory restoration: for each order item, restores listing.stock += item.quantity&#xa;• Critical for preventing overselling when orders are cancelled&#xa;&#xa;Endpoints:&#xa;• PUT /api/supplier/orders/{orderId}/cancel (API endpoint)&#xa;• POST /supplier/order-queue/{storeId}/cancel (Web form endpoint)&#xa;&#xa;Error Handling:&#xa;• OrderStateException → 400 Bad Request with message &quot;Order {id} is in state '{currentState}' but must be 'ACCEPTED' for this action&quot;&#xa;&#xa;State Transition:&#xa;• ACCEPTED → CANCELLED (with inventory restoration)" style="text;html=1;strokeColor=#666666;fillColor=#f5f5f5;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="60" y="620" width="1030" height="160" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="modify-order-pickup" name="Page-3: Modify Order Pickup Slot">
+    <mxGraphModel dx="1434" dy="844" grid="1" gridSize="10" guides="1" tooltips="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title-3" value="User Story 41 - Modify Order (Update Pickup Slot)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="400" y="20" width="400" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Actors/Lifelines -->
+        <mxCell id="consumer3" value="Consumer&#xa;(Order Detail)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="80" y="80" width="120" height="700" as="geometry" />
+        </mxCell>
+        <mxCell id="consumer3-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="consumer3">
+          <mxGeometry x="55" y="80" width="10" height="420" as="geometry" />
+        </mxCell>
+
+        <mxCell id="viewmodel3" value="OrderDetailViewModel" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="250" y="80" width="120" height="700" as="geometry" />
+        </mxCell>
+        <mxCell id="vm3-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="viewmodel3">
+          <mxGeometry x="55" y="100" width="10" height="380" as="geometry" />
+        </mxCell>
+
+        <mxCell id="repository3" value="OrderRepository" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="420" y="80" width="120" height="700" as="geometry" />
+        </mxCell>
+        <mxCell id="repo3-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="repository3">
+          <mxGeometry x="55" y="140" width="10" height="320" as="geometry" />
+        </mxCell>
+
+        <mxCell id="api3" value="OrderController&#xa;PUT /api/orders/{orderId}" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="590" y="80" width="150" height="700" as="geometry" />
+        </mxCell>
+        <mxCell id="api3-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="api3">
+          <mxGeometry x="70" y="160" width="10" height="280" as="geometry" />
+        </mxCell>
+
+        <mxCell id="service3" value="OrderService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="790" y="80" width="120" height="700" as="geometry" />
+        </mxCell>
+        <mxCell id="service3-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="service3">
+          <mxGeometry x="55" y="180" width="10" height="240" as="geometry" />
+        </mxCell>
+
+        <mxCell id="db3" value="Database&#xa;(orders table)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="960" y="80" width="120" height="700" as="geometry" />
+        </mxCell>
+        <mxCell id="db3-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="db3">
+          <mxGeometry x="55" y="220" width="10" height="180" as="geometry" />
+        </mxCell>
+
+        <!-- Messages -->
+        <!-- Step 1 -->
+        <mxCell id="msg3-1" value="1: Click Modify Pickup Time" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="consumer3-exec" target="vm3-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="145" y="190" as="sourcePoint" />
+            <mxPoint x="305" y="190" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 2 -->
+        <mxCell id="msg3-2" value="2: Show DateTimePicker Dialog" style="html=1;verticalAlign=bottom;endArrow=block;dashed=1;" edge="1" parent="1" source="vm3-exec" target="consumer3-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="305" y="215" as="sourcePoint" />
+            <mxPoint x="145" y="215" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 3 -->
+        <mxCell id="msg3-3" value="3: Select New Pickup Slot&#xa;   (pickupSlotStart, pickupSlotEnd)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="consumer3-exec" target="vm3-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="145" y="250" as="sourcePoint" />
+            <mxPoint x="305" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Alt frame for validation -->
+        <mxCell id="alt3-frame" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;width=60;height=30;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="240" y="280" width="490" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="alt3-condition1" value="[pickupSlotStart &gt;= pickupSlotEnd]" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=2" vertex="1" parent="1">
+          <mxGeometry x="310" y="285" width="220" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Step 4a - Error path -->
+        <mxCell id="msg3-4a" value="4a: Show Error&#xa;   &quot;End time must be after start time&quot;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;strokeColor=#cc0000;" edge="1" parent="1" source="vm3-exec" target="consumer3-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="305" y="320" as="sourcePoint" />
+            <mxPoint x="145" y="320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Divider -->
+        <mxCell id="divider3" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;dashed=1;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="240" y="345" width="490" height="8" as="geometry" />
+        </mxCell>
+
+        <mxCell id="alt3-condition2" value="[pickupSlotStart &lt; pickupSlotEnd]" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=2" vertex="1" parent="1">
+          <mxGeometry x="310" y="355" width="220" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Step 4b - Success path -->
+        <mxCell id="msg3-4b" value="4b: updateOrder(orderId, pickupSlotStart, pickupSlotEnd)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="vm3-exec" target="repo3-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="315" y="410" as="sourcePoint" />
+            <mxPoint x="475" y="410" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 5 -->
+        <mxCell id="msg3-5" value="5: PUT /api/orders/{orderId}&#xa;   Body: { pickupSlotStart, pickupSlotEnd }" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="repo3-exec" target="api3-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="485" y="430" as="sourcePoint" />
+            <mxPoint x="660" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 6 -->
+        <mxCell id="msg3-6" value="6: updateOrder(orderId, orderDetails)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="api3-exec" target="service3-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="670" y="450" as="sourcePoint" />
+            <mxPoint x="845" y="450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 7 -->
+        <mxCell id="msg3-7" value="7: findById(orderId)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="service3-exec" target="db3-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="855" y="480" as="sourcePoint" />
+            <mxPoint x="1015" y="480" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 8 -->
+        <mxCell id="msg3-8" value="8: Order Entity" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="db3-exec" target="service3-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="1015" y="505" as="sourcePoint" />
+            <mxPoint x="855" y="505" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 9 - Self call -->
+        <mxCell id="service3-self" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="855" y="520" width="10" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="msg3-9" value="9: order.setPickupSlotStart(start)&#xa;   order.setPickupSlotEnd(end)&#xa;   order.setUpdatedAt(now)" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;" edge="1" parent="1" source="service3-exec" target="service3-self">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint x="855" y="530" as="sourcePoint" />
+            <mxPoint x="875" y="530" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="895" y="530" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 10 -->
+        <mxCell id="msg3-10" value="10: save(order)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="service3-exec" target="db3-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="855" y="590" as="sourcePoint" />
+            <mxPoint x="1015" y="590" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 11 -->
+        <mxCell id="msg3-11" value="11: Updated Order" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="db3-exec" target="service3-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="1015" y="615" as="sourcePoint" />
+            <mxPoint x="855" y="615" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Return chain -->
+        <mxCell id="msg3-12" value="12: Updated Order" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="service3-exec" target="api3-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="845" y="640" as="sourcePoint" />
+            <mxPoint x="670" y="640" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="msg3-13" value="13: Response&lt;Order&gt;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="api3-exec" target="repo3-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="660" y="665" as="sourcePoint" />
+            <mxPoint x="485" y="665" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="msg3-14" value="14: Updated Order" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="repo3-exec" target="vm3-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="475" y="690" as="sourcePoint" />
+            <mxPoint x="315" y="690" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="msg3-15" value="15: Update UI with New Pickup Time" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="vm3-exec" target="consumer3-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="305" y="715" as="sourcePoint" />
+            <mxPoint x="145" y="715" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Notes Section -->
+        <mxCell id="notes3-title" value="Notes:" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="80" y="590" width="100" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="note3-box" value="Business Rules:&#xa;• Can modify pickup slot for PENDING or ACCEPTED orders (no explicit status restriction in code)&#xa;• Validation: pickupSlotStart must be &lt; pickupSlotEnd&#xa;• Throws ResponseStatusException (400 Bad Request) if validation fails&#xa;• updatedAt timestamp automatically updated via @PreUpdate JPA annotation&#xa;&#xa;Modifiable Fields (PUT /api/orders/{orderId}):&#xa;• pickupSlotStart: LocalDateTime&#xa;• pickupSlotEnd: LocalDateTime&#xa;• totalAmount: BigDecimal&#xa;• status: String (via separate endpoint recommended)&#xa;• cancelReason: String&#xa;&#xa;Recommended Usage:&#xa;• For pickup slot changes, use PUT /api/orders/{orderId} with only pickup fields&#xa;• For status changes, use PATCH /api/orders/{orderId}/status&#xa;• For cancellation, use PATCH /api/orders/{orderId}/cancel&#xa;&#xa;UI Components:&#xa;• DateTimePicker dialog for selecting new pickup time&#xa;• Real-time validation feedback&#xa;• Automatic UI refresh on successful update" style="text;html=1;strokeColor=#666666;fillColor=#f5f5f5;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="80" y="620" width="1000" height="160" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

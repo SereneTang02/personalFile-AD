@@ -1,0 +1,111 @@
+<mxfile host="app.diagrams.net" modified="2024-02-12T15:00:00.000Z" agent="Claude" version="22.1.0" etag="architecture-v1" type="device">
+  <diagram name="System Architecture" id="architecture-diagram">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="Food Rescue Hub Recommendation System Architecture" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=28;fontStyle=1;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="300" y="40" width="1000" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Layer 1: Input Features (4 boxes) -->
+        <mxCell id="user-features" value="User Features&#xa;(10 dimensions)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6BA3D6;strokeColor=#2D5F8D;strokeWidth=2;fontSize=14;fontStyle=1;fontColor=#FFFFFF;align=center;" vertex="1" parent="1">
+          <mxGeometry x="80" y="150" width="200" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="item-features" value="Item Features&#xa;(8 dimensions)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6BA3D6;strokeColor=#2D5F8D;strokeWidth=2;fontSize=14;fontStyle=1;fontColor=#FFFFFF;align=center;" vertex="1" parent="1">
+          <mxGeometry x="380" y="150" width="200" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="store-features" value="Store Features&#xa;(9 dimensions)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6BA3D6;strokeColor=#2D5F8D;strokeWidth=2;fontSize=14;fontStyle=1;fontColor=#FFFFFF;align=center;" vertex="1" parent="1">
+          <mxGeometry x="680" y="150" width="200" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="context-features" value="Context Features&#xa;(14 dimensions)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6BA3D6;strokeColor=#2D5F8D;strokeWidth=2;fontSize=14;fontStyle=1;fontColor=#FFFFFF;align=center;" vertex="1" parent="1">
+          <mxGeometry x="980" y="150" width="200" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Arrows from Input to Feature Engineering -->
+        <mxCell id="arrow1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#2C3E50;endArrow=blockThin;endFill=1;endSize=10;" edge="1" parent="1" source="user-features" target="feature-engineering">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="arrow2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#2C3E50;endArrow=blockThin;endFill=1;endSize=10;" edge="1" parent="1" source="item-features" target="feature-engineering">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="arrow3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#2C3E50;endArrow=blockThin;endFill=1;endSize=10;" edge="1" parent="1" source="store-features" target="feature-engineering">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="arrow4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#2C3E50;endArrow=blockThin;endFill=1;endSize=10;" edge="1" parent="1" source="context-features" target="feature-engineering">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Layer 2: Feature Engineering -->
+        <mxCell id="feature-engineering" value="Feature Engineering Layer (48 Dimensions)&#xa;User + Item + Store + Context + Interaction + Search" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#5CB85C;strokeColor=#3D8B3D;strokeWidth=3;fontSize=15;fontStyle=1;fontColor=#FFFFFF;align=center;" vertex="1" parent="1">
+          <mxGeometry x="200" y="300" width="860" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow from Feature Engineering to Model -->
+        <mxCell id="arrow5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=4;strokeColor=#2C3E50;endArrow=blockThin;endFill=1;endSize=12;" edge="1" parent="1" source="feature-engineering" target="lightgbm-model">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Layer 3: LightGBM Model -->
+        <mxCell id="lightgbm-model" value="LightGBM Ensemble Model&#xa;248 Decision Trees | Max Depth=3 | Learning Rate=0.026&#xa;Sequential Training + Error Correction + Gradient Boosting" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E76C6C;strokeColor=#C93A3A;strokeWidth=3;fontSize=16;fontStyle=1;fontColor=#FFFFFF;align=center;" vertex="1" parent="1">
+          <mxGeometry x="260" y="470" width="740" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow from Model to Output -->
+        <mxCell id="arrow6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=4;strokeColor=#2C3E50;endArrow=blockThin;endFill=1;endSize=12;" edge="1" parent="1" source="lightgbm-model" target="prediction-output">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Layer 4: Prediction Output -->
+        <mxCell id="prediction-output" value="Click Probability Prediction&#xa;P(click) ∈ [0, 1]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5A742;strokeColor=#D98C2A;strokeWidth=3;fontSize=15;fontStyle=1;fontColor=#FFFFFF;align=center;" vertex="1" parent="1">
+          <mxGeometry x="330" y="650" width="600" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Layer 5: Business Applications (3 boxes) -->
+        <mxCell id="ranking" value="Personalized Ranking" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#9B7BB9;strokeColor=#7A5D99;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#FFFFFF;align=center;" vertex="1" parent="1">
+          <mxGeometry x="120" y="800" width="280" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="filtering" value="Smart Filtering" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#9B7BB9;strokeColor=#7A5D99;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#FFFFFF;align=center;" vertex="1" parent="1">
+          <mxGeometry x="490" y="800" width="280" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="push" value="Precise Push Notifications" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#9B7BB9;strokeColor=#7A5D99;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#FFFFFF;align=center;" vertex="1" parent="1">
+          <mxGeometry x="860" y="800" width="280" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Arrows from Output to Applications -->
+        <mxCell id="arrow7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#2C3E50;endArrow=blockThin;endFill=1;endSize=10;" edge="1" parent="1" source="prediction-output" target="ranking">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="arrow8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#2C3E50;endArrow=blockThin;endFill=1;endSize=10;" edge="1" parent="1" source="prediction-output" target="filtering">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="arrow9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#2C3E50;endArrow=blockThin;endFill=1;endSize=10;" edge="1" parent="1" source="prediction-output" target="push">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Left Info Box: Core Metrics -->
+        <mxCell id="metrics-box" value="Core Metrics&#xa;─────────────&#xa;AUC:        0.80&#xa;Recall:     81%&#xa;Precision:  77%&#xa;Hit@10:     96%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0F0F0;strokeColor=#34495E;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#2C3E50;align=left;verticalAlign=top;fontFamily=Courier New;" vertex="1" parent="1">
+          <mxGeometry x="50" y="460" width="160" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Right Info Box: Training Config -->
+        <mxCell id="training-box" value="Training Config&#xa;──────────────&#xa;Samples:   10K&#xa;Features:  48D&#xa;Optimizer: Optuna&#xa;Trials:    50" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0F0F0;strokeColor=#34495E;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#2C3E50;align=left;verticalAlign=top;fontFamily=Courier New;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="460" width="180" height="120" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

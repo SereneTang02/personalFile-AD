@@ -1,0 +1,33 @@
+{
+  "optimization": {
+    "n_trials": 50,
+    "best_cv_auc": 0.8059530038664945,
+    "best_params": {
+      "n_estimators": 248,
+      "max_depth": 3,
+      "learning_rate": 0.026091810024908384,
+      "num_leaves": 32,
+      "min_child_samples": 97,
+      "subsample": 0.6331964706366191,
+      "colsample_bytree": 0.8547498269603503,
+      "reg_alpha": 0.06273570241433753,
+      "reg_lambda": 0.43886046360192194
+    }
+  },
+  "imbalance_handling": {
+    "strategy": "none",
+    "original_samples": 7000,
+    "resampled_samples": 7000,
+    "positive_ratio_after": 0.5931428571428572
+  },
+  "test_performance": {
+    "auc_roc": 0.8033811060792511,
+    "f1_score": 0.7882771843330595,
+    "precision": 0.7686965811965812,
+    "recall": 0.8088813940415964
+  },
+  "training_info": {
+    "training_time_seconds": 0.122967,
+    "timestamp": "2026-02-02T20:08:36.167469"
+  }
+}

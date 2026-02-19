@@ -1,0 +1,732 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="add-item-to-cart" name="Page-1: Add Item to Cart">
+    <mxGraphModel dx="1434" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="2000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title-1" value="User Story 46 - Add Item to Cart (with Cross-Store Validation)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="350" y="20" width="700" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Actors/Lifelines -->
+        <mxCell id="user" value="Consumer&#xa;(Product Detail)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="80" y="80" width="120" height="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="user-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="user">
+          <mxGeometry x="55" y="80" width="10" height="600" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cart-mgr" value="CartManager&#xa;(Singleton)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="250" y="80" width="100" height="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="mgr-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="cart-mgr">
+          <mxGeometry x="45" y="120" width="10" height="540" as="geometry" />
+        </mxCell>
+
+        <mxCell id="api-service" value="ApiService&#xa;(Retrofit)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="400" y="80" width="100" height="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="api-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="api-service">
+          <mxGeometry x="45" y="200" width="10" height="440" as="geometry" />
+        </mxCell>
+
+        <mxCell id="controller" value="CartController&#xa;POST /api/cart/items" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="550" y="80" width="140" height="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="controller">
+          <mxGeometry x="65" y="220" width="10" height="400" as="geometry" />
+        </mxCell>
+
+        <mxCell id="service" value="CartService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="740" y="80" width="100" height="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="service">
+          <mxGeometry x="45" y="240" width="10" height="360" as="geometry" />
+        </mxCell>
+
+        <mxCell id="listing-repo" value="ListingRepository" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="890" y="80" width="120" height="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="list-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="listing-repo">
+          <mxGeometry x="55" y="320" width="10" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cart-repo" value="CartRepository" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="80" width="120" height="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="cart-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="cart-repo">
+          <mxGeometry x="55" y="380" width="10" height="200" as="geometry" />
+        </mxCell>
+
+        <!-- Messages -->
+        <!-- Step 1 -->
+        <mxCell id="msg1" value="1: Click &quot;Add to Cart&quot; Button" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="user-exec" target="mgr-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="145" y="210" as="sourcePoint" />
+            <mxPoint x="295" y="210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 2 - Validation -->
+        <mxCell id="note1" value="Client-side validation:&#xa;• User logged in?&#xa;• Stock &gt; 0?&#xa;• Not expired?" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;size=14;align=left;spacingLeft=5;" vertex="1" parent="1">
+          <mxGeometry x="80" y="235" width="130" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- Alt frame for cross-store check -->
+        <mxCell id="alt-frame" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;width=60;height=30;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="70" y="330" width="300" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="alt-cond1" value="[Cart has items from different store]" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=2" vertex="1" parent="1">
+          <mxGeometry x="140" y="335" width="220" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Step 3a - Show dialog -->
+        <mxCell id="msg2" value="2a: Show CrossStoreDialog&#xa;     &quot;Clear cart and add?&quot;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;strokeColor=#cc0000;" edge="1" parent="1" source="mgr-exec" target="user-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="295" y="370" as="sourcePoint" />
+            <mxPoint x="145" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="msg3" value="2b: User confirms → clearCart()" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#cc0000;" edge="1" parent="1" source="user-exec" target="mgr-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="145" y="410" as="sourcePoint" />
+            <mxPoint x="295" y="410" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Divider -->
+        <mxCell id="divider1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;dashed=1;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="70" y="437" width="300" height="8" as="geometry" />
+        </mxCell>
+
+        <mxCell id="alt-cond2" value="[Same store or empty cart]" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=2" vertex="1" parent="1">
+          <mxGeometry x="140" y="445" width="180" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Step 3 -->
+        <mxCell id="msg4" value="3: addItem(listingId, qty=1)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="mgr-exec" target="api-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="305" y="490" as="sourcePoint" />
+            <mxPoint x="445" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 4 -->
+        <mxCell id="msg5" value="4: POST /api/cart/items {listingId, quantity: 1}" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="api-exec" target="ctrl-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="455" y="520" as="sourcePoint" />
+            <mxPoint x="615" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 5 -->
+        <mxCell id="msg6" value="5: addItem(consumerId, listingId, qty)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="ctrl-exec" target="svc-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="625" y="545" as="sourcePoint" />
+            <mxPoint x="785" y="545" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 6 -->
+        <mxCell id="msg7" value="6: findById(listingId)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="svc-exec" target="list-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="795" y="570" as="sourcePoint" />
+            <mxPoint x="945" y="570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 7 -->
+        <mxCell id="msg8" value="7: Listing" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="list-exec" target="svc-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="945" y="600" as="sourcePoint" />
+            <mxPoint x="795" y="600" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 8 -->
+        <mxCell id="msg9" value="8: findByConsumer(consumerId)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="svc-exec" target="cart-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="795" y="630" as="sourcePoint" />
+            <mxPoint x="1115" y="630" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 9 -->
+        <mxCell id="msg10" value="9: Cart (or new Cart)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="cart-exec" target="svc-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="1115" y="660" as="sourcePoint" />
+            <mxPoint x="795" y="660" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 10 - Self call -->
+        <mxCell id="svc-self" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="795" y="410" width="10" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="msg11" value="10: Validate cross-store&#xa;     Set cart.store&#xa;     Add/update CartItem" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;" edge="1" parent="1" source="svc-exec" target="svc-self">
+          <mxGeometry x="-0.05" relative="1" as="geometry">
+            <mxPoint x="795" y="420" as="sourcePoint" />
+            <mxPoint x="815" y="420" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="835" y="435" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 11 -->
+        <mxCell id="msg12" value="11: save(cart)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="svc-exec" target="cart-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="795" y="520" as="sourcePoint" />
+            <mxPoint x="1115" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 12 -->
+        <mxCell id="msg13" value="12: Saved Cart" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="cart-exec" target="svc-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="1115" y="550" as="sourcePoint" />
+            <mxPoint x="795" y="550" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Return chain -->
+        <mxCell id="msg14" value="13: CartResponseDto" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="svc-exec" target="ctrl-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="785" y="580" as="sourcePoint" />
+            <mxPoint x="625" y="580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="msg15" value="14: Response&lt;Cart&gt;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="ctrl-exec" target="api-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="615" y="610" as="sourcePoint" />
+            <mxPoint x="455" y="610" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="msg16" value="15: Update local cart state" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="api-exec" target="mgr-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="445" y="640" as="sourcePoint" />
+            <mxPoint x="305" y="640" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="msg17" value="16: Show toast + Navigate to CartActivity" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="mgr-exec" target="user-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="295" y="670" as="sourcePoint" />
+            <mxPoint x="145" y="670" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Notes Section -->
+        <mxCell id="notes-title" value="Notes:" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="80" y="1240" width="100" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="note-box" value="Business Rules:&#xa;• Cross-store validation: Only one store per cart&#xa;• Shows dialog if adding from different store → user must clear cart first&#xa;• Duplicate item handling: if item exists, increase quantity; else create new CartItem&#xa;• Quantity validation: qty &gt; 0 (400 Bad Request if not)&#xa;&#xa;Cart Calculations:&#xa;• subtotal = Σ(rescuePrice × qty)&#xa;• total = subtotal&#xa;• totalSavings = Σ((originalPrice - rescuePrice) × qty)&#xa;&#xa;Key Methods:&#xa;• CartService.addItem(consumerId, listingId, quantity)&#xa;• Validates listing exists, checks cross-store, manages cart.store reference&#xa;• Updates CartManager LiveData for reactive UI" style="text;html=1;strokeColor=#666666;fillColor=#f5f5f5;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1270" width="1100" height="180" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="update-quantity" name="Page-2: Update Quantity">
+    <mxGraphModel dx="1434" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title-2" value="User Story 46 - Update Item Quantity (Increase/Decrease)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="350" y="20" width="700" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Actors/Lifelines -->
+        <mxCell id="user2" value="Consumer&#xa;(Cart Activity)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="80" y="80" width="100" height="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="user2-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="user2">
+          <mxGeometry x="45" y="80" width="10" height="580" as="geometry" />
+        </mxCell>
+
+        <mxCell id="adapter" value="CartAdapter" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="230" y="80" width="100" height="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="adapter-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="adapter">
+          <mxGeometry x="45" y="120" width="10" height="520" as="geometry" />
+        </mxCell>
+
+        <mxCell id="mgr2" value="CartManager" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="380" y="80" width="100" height="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="mgr2-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="mgr2">
+          <mxGeometry x="45" y="160" width="10" height="480" as="geometry" />
+        </mxCell>
+
+        <mxCell id="api2" value="ApiService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="530" y="80" width="100" height="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="api2-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="api2">
+          <mxGeometry x="45" y="360" width="10" height="260" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ctrl2" value="CartController&#xa;PATCH /api/cart/items/{id}" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="680" y="80" width="150" height="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl2-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="ctrl2">
+          <mxGeometry x="70" y="380" width="10" height="220" as="geometry" />
+        </mxCell>
+
+        <mxCell id="svc2" value="CartService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="880" y="80" width="100" height="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="svc2-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="svc2">
+          <mxGeometry x="45" y="400" width="10" height="180" as="geometry" />
+        </mxCell>
+
+        <mxCell id="repo2" value="CartRepository" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="80" width="120" height="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="repo2-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="repo2">
+          <mxGeometry x="55" y="440" width="10" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Messages -->
+        <!-- Scenario A: Increase -->
+        <mxCell id="label2-1" value="Scenario A: Increase Quantity" style="text;html=1;strokeColor=none;fillColor=#d5e8d4;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="480" y="170" width="280" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Step 1 -->
+        <mxCell id="msg2-1" value="1: Click + button" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="user2-exec" target="adapter-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="135" y="215" as="sourcePoint" />
+            <mxPoint x="275" y="215" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 2 - Check max -->
+        <mxCell id="note2-1" value="Check: qty &gt;= 10?&#xa;→ Show toast&#xa;→ return" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;size=14;align=left;spacingLeft=5;" vertex="1" parent="1">
+          <mxGeometry x="230" y="245" width="100" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- Step 3 -->
+        <mxCell id="msg2-2" value="2: increaseQuantity(listingId)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="adapter-exec" target="mgr2-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="285" y="330" as="sourcePoint" />
+            <mxPoint x="425" y="330" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Separator -->
+        <mxCell id="sep2-1" value="" style="line;strokeWidth=2;direction=south;html=1;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="70" y="370" width="1090" height="10" as="geometry" />
+        </mxCell>
+
+        <mxCell id="label2-2" value="Scenario B: Decrease Quantity" style="text;html=1;strokeColor=none;fillColor=#ffe6cc;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="480" y="395" width="280" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Step 4 -->
+        <mxCell id="msg2-3" value="3: Click - button" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="user2-exec" target="adapter-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="135" y="440" as="sourcePoint" />
+            <mxPoint x="275" y="440" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Alt frame -->
+        <mxCell id="alt2-frame" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;width=60;height=30;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="70" y="475" width="340" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="alt2-cond1" value="[quantity == 1]" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=2" vertex="1" parent="1">
+          <mxGeometry x="140" y="480" width="100" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Step 5a -->
+        <mxCell id="msg2-4" value="4a: Show confirm dialog → removeItem()" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;strokeColor=#cc0000;" edge="1" parent="1" source="adapter-exec" target="user2-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="275" y="520" as="sourcePoint" />
+            <mxPoint x="135" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Divider -->
+        <mxCell id="div2" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;dashed=1;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="70" y="565" width="340" height="8" as="geometry" />
+        </mxCell>
+
+        <mxCell id="alt2-cond2" value="[quantity &gt; 1]" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=2" vertex="1" parent="1">
+          <mxGeometry x="140" y="575" width="100" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Step 5b -->
+        <mxCell id="msg2-5" value="4b: decreaseQuantity(listingId)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="adapter-exec" target="mgr2-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="285" y="605" as="sourcePoint" />
+            <mxPoint x="425" y="605" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Common backend flow -->
+        <mxCell id="sep2-2" value="" style="line;strokeWidth=2;direction=south;html=1;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="70" y="655" width="1090" height="10" as="geometry" />
+        </mxCell>
+
+        <mxCell id="label2-3" value="Common Backend Update Flow" style="text;html=1;strokeColor=none;fillColor=#e1d5e7;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="480" y="680" width="320" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Step 6 -->
+        <mxCell id="msg2-6" value="5: updateQuantity(listingId, newQty)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="mgr2-exec" target="api2-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="435" y="720" as="sourcePoint" />
+            <mxPoint x="575" y="720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 7 -->
+        <mxCell id="msg2-7" value="6: PATCH /api/cart/items/{listingId} {quantity: newQty}" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="api2-exec" target="ctrl2-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="585" y="750" as="sourcePoint" />
+            <mxPoint x="750" y="750" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 8 -->
+        <mxCell id="msg2-8" value="7: updateQuantity(consumerId, listingId, qty)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="ctrl2-exec" target="svc2-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="760" y="780" as="sourcePoint" />
+            <mxPoint x="925" y="780" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 9 -->
+        <mxCell id="msg2-9" value="8: findCartItem()" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="svc2-exec" target="repo2-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="935" y="810" as="sourcePoint" />
+            <mxPoint x="1085" y="810" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 10 -->
+        <mxCell id="msg2-10" value="9: CartItem" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="repo2-exec" target="svc2-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="1085" y="840" as="sourcePoint" />
+            <mxPoint x="935" y="840" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 11 - Self call -->
+        <mxCell id="svc2-self" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="935" y="550" width="10" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="msg2-11" value="10: cartItem.setQuantity(qty)&#xa;     save(cartItem)" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;" edge="1" parent="1" source="svc2-exec" target="svc2-self">
+          <mxGeometry x="-0.05" relative="1" as="geometry">
+            <mxPoint x="935" y="560" as="sourcePoint" />
+            <mxPoint x="955" y="560" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="975" y="570" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Return chain -->
+        <mxCell id="msg2-12" value="11: CartResponseDto (updated)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="svc2-exec" target="ctrl2-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="925" y="880" as="sourcePoint" />
+            <mxPoint x="760" y="880" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="msg2-13" value="12: Response&lt;Cart&gt;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="ctrl2-exec" target="api2-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="750" y="910" as="sourcePoint" />
+            <mxPoint x="585" y="910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="msg2-14" value="13: Update LiveData (DiffUtil payload)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="api2-exec" target="mgr2-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="575" y="940" as="sourcePoint" />
+            <mxPoint x="435" y="940" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="msg2-15" value="14: UI auto-updates" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="mgr2-exec" target="user2-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="425" y="970" as="sourcePoint" />
+            <mxPoint x="135" y="970" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Notes -->
+        <mxCell id="notes2-title" value="Notes:" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="80" y="1120" width="100" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="note2-box" value="Business Rules:&#xa;• maxQuantity = 10 (client-side UI limit)&#xa;• If quantity == 1 and user clicks -, show confirmation dialog → call removeItem()&#xa;• Backend auto-deletes if qty &lt;= 0&#xa;• DiffUtil with payload for efficient RecyclerView updates (only quantity TextView refreshes)&#xa;&#xa;Key Validations:&#xa;• Client prevents qty &gt; 10 with toast message&#xa;• Backend ensures qty &gt; 0&#xa;&#xa;UI Performance:&#xa;• Uses DiffUtil.ItemCallback with payload update&#xa;• Only rebinds quantity field, not entire item&#xa;• LiveData observer triggers automatic UI refresh" style="text;html=1;strokeColor=#666666;fillColor=#f5f5f5;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1150" width="1070" height="180" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="remove-clear-cart" name="Page-3: Remove and Clear Cart">
+    <mxGraphModel dx="1434" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title-3" value="User Story 46 - Remove Item and Clear Cart" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="350" y="20" width="700" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Actors/Lifelines -->
+        <mxCell id="user3" value="Consumer&#xa;(Cart Activity)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="80" y="80" width="100" height="950" as="geometry" />
+        </mxCell>
+        <mxCell id="user3-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="user3">
+          <mxGeometry x="45" y="80" width="10" height="600" as="geometry" />
+        </mxCell>
+
+        <mxCell id="mgr3" value="CartManager" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="230" y="80" width="100" height="950" as="geometry" />
+        </mxCell>
+        <mxCell id="mgr3-exec" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="mgr3">
+          <mxGeometry x="45" y="120" width="10" height="540" as="geometry" />
+        </mxCell>
+
+        <mxCell id="api3" value="ApiService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="380" y="80" width="100" height="950" as="geometry" />
+        </mxCell>
+        <mxCell id="api3-exec1" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="api3">
+          <mxGeometry x="45" y="240" width="10" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="api3-exec2" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="api3">
+          <mxGeometry x="45" y="480" width="10" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ctrl3" value="CartController" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="530" y="80" width="120" height="950" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl3-exec1" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="ctrl3">
+          <mxGeometry x="55" y="260" width="10" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl3-exec2" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="ctrl3">
+          <mxGeometry x="55" y="500" width="10" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="svc3" value="CartService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="700" y="80" width="100" height="950" as="geometry" />
+        </mxCell>
+        <mxCell id="svc3-exec1" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="svc3">
+          <mxGeometry x="45" y="280" width="10" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="svc3-exec2" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="svc3">
+          <mxGeometry x="45" y="520" width="10" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="repo3" value="CartRepository" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="850" y="80" width="120" height="950" as="geometry" />
+        </mxCell>
+        <mxCell id="repo3-exec1" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="repo3">
+          <mxGeometry x="55" y="320" width="10" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="repo3-exec2" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="repo3">
+          <mxGeometry x="55" y="550" width="10" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Scenario A: Remove Single Item -->
+        <mxCell id="label3-1" value="Scenario A: Remove Single Item" style="text;html=1;strokeColor=none;fillColor=#f8cecc;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="400" y="170" width="340" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Step 1 -->
+        <mxCell id="msg3-1" value="1: Click delete icon (trash)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="user3-exec" target="mgr3-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="135" y="215" as="sourcePoint" />
+            <mxPoint x="275" y="215" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 2 -->
+        <mxCell id="msg3-2" value="2: Show confirm dialog &quot;Remove this item?&quot;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="mgr3-exec" target="user3-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="275" y="245" as="sourcePoint" />
+            <mxPoint x="135" y="245" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 3 -->
+        <mxCell id="msg3-3" value="3: User confirms" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="user3-exec" target="mgr3-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="135" y="280" as="sourcePoint" />
+            <mxPoint x="275" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 4 -->
+        <mxCell id="msg3-4" value="4: removeItem(listingId)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="mgr3-exec" target="api3-exec1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="285" y="310" as="sourcePoint" />
+            <mxPoint x="425" y="310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 5 -->
+        <mxCell id="msg3-5" value="5: DELETE /api/cart/items/{listingId}" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="api3-exec1" target="ctrl3-exec1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="435" y="340" as="sourcePoint" />
+            <mxPoint x="585" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 6 -->
+        <mxCell id="msg3-6" value="6: removeItem(consumerId, listingId)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="ctrl3-exec1" target="svc3-exec1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="595" y="370" as="sourcePoint" />
+            <mxPoint x="745" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 7 -->
+        <mxCell id="msg3-7" value="7: findCartItem() &amp; delete()" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="svc3-exec1" target="repo3-exec1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="755" y="400" as="sourcePoint" />
+            <mxPoint x="905" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 8 - Self call -->
+        <mxCell id="svc3-self1" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="755" y="365" width="10" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="msg3-8" value="8: if cart.isEmpty()&#xa;   cart.setStore(null)" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;" edge="1" parent="1" source="svc3-exec1" target="svc3-self1">
+          <mxGeometry x="-0.05" relative="1" as="geometry">
+            <mxPoint x="755" y="370" as="sourcePoint" />
+            <mxPoint x="775" y="370" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="790" y="378" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Return -->
+        <mxCell id="msg3-9" value="9: Updated Cart" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="svc3-exec1" target="mgr3-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="745" y="430" as="sourcePoint" />
+            <mxPoint x="285" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="msg3-10" value="10: Update UI (remove item)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="mgr3-exec" target="user3-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="275" y="460" as="sourcePoint" />
+            <mxPoint x="135" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Separator -->
+        <mxCell id="sep3" value="" style="line;strokeWidth=2;direction=south;html=1;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="70" y="495" width="910" height="10" as="geometry" />
+        </mxCell>
+
+        <!-- Scenario B: Clear Cart -->
+        <mxCell id="label3-2" value="Scenario B: Clear Entire Cart" style="text;html=1;strokeColor=none;fillColor=#fff2cc;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="400" y="520" width="340" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Step 11 -->
+        <mxCell id="msg3-11" value="11: Click clear cart button" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="user3-exec" target="mgr3-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="135" y="565" as="sourcePoint" />
+            <mxPoint x="275" y="565" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 12 -->
+        <mxCell id="msg3-12" value="12: Show confirm dialog &quot;Clear all items?&quot;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="mgr3-exec" target="user3-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="275" y="595" as="sourcePoint" />
+            <mxPoint x="135" y="595" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 13 -->
+        <mxCell id="msg3-13" value="13: User confirms" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="user3-exec" target="mgr3-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="135" y="625" as="sourcePoint" />
+            <mxPoint x="275" y="625" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 14 -->
+        <mxCell id="msg3-14" value="14: clearCart()" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="mgr3-exec" target="api3-exec2">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="285" y="655" as="sourcePoint" />
+            <mxPoint x="425" y="655" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 15 -->
+        <mxCell id="msg3-15" value="15: DELETE /api/cart/items" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="api3-exec2" target="ctrl3-exec2">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="435" y="685" as="sourcePoint" />
+            <mxPoint x="585" y="685" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 16 -->
+        <mxCell id="msg3-16" value="16: clearCart(consumerId)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="ctrl3-exec2" target="svc3-exec2">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="595" y="715" as="sourcePoint" />
+            <mxPoint x="745" y="715" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 17 -->
+        <mxCell id="msg3-17" value="17: cart.items.clear() + cart.setStore(null)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="svc3-exec2" target="repo3-exec2">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="755" y="745" as="sourcePoint" />
+            <mxPoint x="905" y="745" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Return -->
+        <mxCell id="msg3-18" value="18: Empty Cart" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="svc3-exec2" target="mgr3-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="745" y="780" as="sourcePoint" />
+            <mxPoint x="285" y="780" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="msg3-19" value="19: Show empty cart UI" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;" edge="1" parent="1" source="mgr3-exec" target="user3-exec">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="275" y="810" as="sourcePoint" />
+            <mxPoint x="135" y="810" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Notes -->
+        <mxCell id="notes3-title" value="Notes:" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="80" y="1080" width="100" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="note3-box" value="Business Rules:&#xa;• Both operations require confirmation dialogs&#xa;• Remove single item: if cart becomes empty → clear store reference (allows adding from any store next time)&#xa;• Clear cart: deletes ALL cart items at once, clears store reference, resets totals to 0&#xa;&#xa;API Endpoints:&#xa;• DELETE /api/cart/items/{listingId} - Remove single item&#xa;• DELETE /api/cart/items - Clear entire cart&#xa;&#xa;Empty Cart State:&#xa;• Hides checkout button&#xa;• Shows empty cart icon and message&#xa;• User can add items from any store (no store restriction)" style="text;html=1;strokeColor=#666666;fillColor=#f5f5f5;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1110" width="890" height="160" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

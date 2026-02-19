@@ -1,0 +1,49 @@
+Rank,Feature Name,Category,Type,Importance Score,Description
+1,distance,Context Features,Numeric,388,Distance between user and store (km)
+2,user_days_since_registration,User Features,Numeric,315,Days since user registration
+3,rescue_price,Item Features,Numeric,301,Rescue/discounted price ($)
+4,time_until_pickup_start,Context Features,Numeric,292,Hours until pickup window starts
+5,query_title_similarity,Search Features,Numeric,278,Similarity between query and item title (0-1)
+6,pickup_window_duration,Context Features,Numeric,275,Duration of pickup window (hours)
+7,store_avg_rating,Store Features,Numeric,258,Average rating of the store (1-5)
+8,time_until_expiry,Context Features,Numeric,255,Hours until item expires
+9,original_price,Item Features,Numeric,251,Original price of the item ($)
+10,store_total_orders,Store Features,Numeric,251,Total orders completed by store
+11,user_total_spend,User Features,Numeric,228,Total amount spent by user ($)
+12,discount_rate,Item Features,Numeric,221,Discount percentage (0-1)
+13,listing_ctr,Item Features,Numeric,214,Click-through rate of this listing
+14,dietary_match_count,Interaction Features,Numeric,208,Number of dietary preference matches
+15,user_avg_order_value,User Features,Numeric,197,Average order value per transaction ($)
+16,listing_order_count,Item Features,Numeric,186,Number of orders for this listing
+17,listing_view_count,Item Features,Numeric,181,Number of times this listing was viewed
+18,user_total_orders,User Features,Numeric,167,Total number of orders placed by user
+19,listing_click_count,Item Features,Numeric,150,Number of clicks on this listing
+20,qty_available,Item Features,Numeric,150,Quantity available for this listing
+21,user_days_since_last_order,User Features,Numeric,150,Days since user's last order
+22,day_of_week,Context Features,Numeric,123,"Day of week (0=Monday, 6=Sunday)"
+23,hour_of_day,Context Features,Numeric,121,Hour of day (0-23)
+24,store_on_time_rate,Store Features,Numeric,107,On-time delivery rate (0-1)
+25,store_completion_rate,Store Features,Numeric,102,Order completion rate (0-1)
+26,user_has_ordered_from_store,Interaction Features,Numeric,98,Whether user ordered from this store (0/1)
+27,user_store_order_count,Interaction Features,Numeric,77,Number of orders from this specific store
+28,user_store_type_order_count,Interaction Features,Numeric,68,Orders from this type of store
+29,within_radius,Context Features,Numeric,62,Whether within user's preferred radius (0/1)
+30,page_context_home,Context Features,Categorical (One-Hot),28,Page context (home/search) = home
+31,time_period_snack,Context Features,Categorical (One-Hot),25,Time period (breakfast/lunch/dinner/snack) = snack
+32,user_favorite_store_type_Cafe,User Features,Categorical (One-Hot),18,User's favorite store type = Cafe
+33,user_favorite_store_type_Bakery,User Features,Categorical (One-Hot),16,User's favorite store type = Bakery
+34,user_favorite_store_type_Coffee Shop,User Features,Categorical (One-Hot),16,User's favorite store type = Coffee Shop
+35,store_type_Coffee Shop,Store Features,Categorical (One-Hot),16,Type of store (Bakery/Cafe/etc.) = Coffee Shop
+36,user_favorite_store_type_Restaurant,User Features,Categorical (One-Hot),15,User's favorite store type = Restaurant
+37,store_type_Supermarket,Store Features,Categorical (One-Hot),11,Type of store (Bakery/Cafe/etc.) = Supermarket
+38,time_period_lunch,Context Features,Categorical (One-Hot),10,Time period (breakfast/lunch/dinner/snack) = lunch
+39,time_period_breakfast,Context Features,Categorical (One-Hot),9,Time period (breakfast/lunch/dinner/snack) = breakfast
+40,query_store_type_match,Search Features,Numeric,8,Whether query matches store type (0/1)
+41,query_dietary_match,Search Features,Numeric,7,Whether query matches dietary tags (0/1)
+42,store_type_Restaurant,Store Features,Categorical (One-Hot),6,Type of store (Bakery/Cafe/etc.) = Restaurant
+43,time_period_dinner,Context Features,Categorical (One-Hot),6,Time period (breakfast/lunch/dinner/snack) = dinner
+44,store_type_Cafe,Store Features,Categorical (One-Hot),5,Type of store (Bakery/Cafe/etc.) = Cafe
+45,page_context_search,Context Features,Categorical (One-Hot),5,Page context (home/search) = search
+46,user_favorite_store_type_Supermarket,User Features,Categorical (One-Hot),2,User's favorite store type = Supermarket
+47,store_type_Bakery,Store Features,Categorical (One-Hot),2,Type of store (Bakery/Cafe/etc.) = Bakery
+48,is_weekend,Context Features,Numeric,2,Whether it's weekend (0/1)
